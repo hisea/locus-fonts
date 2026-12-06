@@ -1,5 +1,10 @@
 # Locus Mono
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="Locus Mono type specimen: the name set on its metric grid (ascender 755, cap height 715, x-height 552, descender -203), with two families, three weights, six styles each and two cells per hanzi" src="assets/banner-light.svg">
+</picture>
+
 A monospace for reading code and the long text that coding agents write.
 Built from [Iosevka](https://github.com/be5invis/Iosevka), with a Chinese
 companion that merges [LXGW WenKai Mono](https://github.com/lxgw/LxgwWenKai)
@@ -51,6 +56,7 @@ opentype-sanitizer brotli uharfbuzz`. `tools/release.py` packages `out/` into
 |---|---|
 | `iosevka-plans.toml` | The Iosevka build plans |
 | `make_cn.py` | Merges LXGW WenKai Mono into the CN families |
+| `tools/banner.py` | Draws this README's banner from the fonts' own outlines |
 | `tools/fix_glyphs.py` | Redraws `⎿` as a small corner on the baseline |
 | `tools/patch_iosevka.sh` | Lets build plans override the terminal hook depths |
 | `make_nerd.py` | Grafts the Nerd Fonts icons (taken from the official patcher's output) |
