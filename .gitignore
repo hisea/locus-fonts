@@ -1,0 +1,14 @@
+# upstream sources and build output (build-all.sh fetches and rebuilds them)
+/iosevka/
+/vendor/
+/out/
+/release/
+/.venv/
+__pycache__/
+.DS_Store
+# local working files
+/specimen.html
+/build_v1.py
+/para.py
+/preview.py
+/zoom.py

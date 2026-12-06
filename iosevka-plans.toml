@@ -1,0 +1,225 @@
+# Locus Mono: a customized build of Iosevka (SIL OFL 1.1).
+# build-all.sh copies this file to iosevka/private-build-plans.toml.
+# Tuned for reading long machine-generated text: wide cell, tall x-height,
+# squarish (stadium) rounds, generous line height, large punctuation dots.
+
+[buildPlans.LocusMono]
+family = "Locus Mono"
+spacing = "term"          # arrows/symbols one cell wide, ligatures kept
+serifs = "sans"
+noCvSs = false
+exportGlyphNames = false
+webfontFormats = ["WOFF2"]
+
+[buildPlans.LocusMono.variants]
+inherits = "ss14"
+
+[buildPlans.LocusMono.variants.design]
+zero = "dotted"
+one = "base"
+l = "serifed-flat-tailed"
+i = "serifed"
+asterisk = "hex-mid"
+g = "single-storey-flat-hook-serifless"   # keep single-storey; no double-storey g
+y = "straight-turn-serifless"
+capital-q = "horizontal-tailed"
+
+[buildPlans.LocusMono.weights.Regular]
+shape = 400
+menu = 400
+css = 400
+
+[buildPlans.LocusMono.weights.Book]
+shape = 450
+menu = 450
+css = 450
+
+[buildPlans.LocusMono.weights.Bold]
+shape = 700
+menu = 700
+css = 700
+
+[buildPlans.LocusMono.widths.Normal]
+shape = 600               # 610 read a little loose; 600 matches JetBrains Mono / Open Mono
+menu = 5
+css = "normal"
+
+[buildPlans.LocusMono.slopes.Upright]
+angle = 0
+shape = "upright"
+menu = "upright"
+css = "normal"
+
+[buildPlans.LocusMono.slopes.Italic]
+angle = 9.4
+shape = "italic"
+menu = "italic"
+css = "italic"
+
+[buildPlans.LocusMono.metricOverride]
+cap = 715
+ascender = 755
+xHeight = 552
+leading = 1320
+periodSize = "default_periodSize * 1.12"
+dotSize = "default_dotSize * 1.08"
+archDepth = "default_archDepth * 0.93"
+smallArchDepth = "default_smallArchDepth * 0.93"
+
+[buildPlans.LocusMono.namingOverride.menuNameMap.weight]
+450 = "Book"
+[buildPlans.LocusMono.namingOverride.menuNameMap.weightShort]
+450 = "Book"
+
+[buildPlans.LocusMono.namingOverride]
+copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-mono). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono is a modified version of Iosevka."
+description = "Monospace for reading code and generated text. Built from Iosevka."
+license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
+licenseURL = "https://openfontlicense.org"
+version = "0.1.0"
+
+# Locus Mono Square: the same design with squarer rounds (flatter arcs).
+[buildPlans.LocusMonoSquare]
+family = "Locus Mono Square"
+spacing = "term"          # arrows/symbols one cell wide, ligatures kept
+serifs = "sans"
+noCvSs = false
+exportGlyphNames = false
+webfontFormats = ["WOFF2"]
+
+[buildPlans.LocusMonoSquare.variants]
+inherits = "ss14"
+
+[buildPlans.LocusMonoSquare.variants.design]
+zero = "dotted"
+one = "base"
+l = "serifed-flat-tailed"
+i = "serifed"
+asterisk = "hex-mid"
+g = "single-storey-flat-hook-serifless"   # keep single-storey; no double-storey g
+y = "straight-turn-serifless"
+capital-q = "horizontal-tailed"
+
+[buildPlans.LocusMonoSquare.weights.Regular]
+shape = 400
+menu = 400
+css = 400
+
+[buildPlans.LocusMonoSquare.weights.Book]
+shape = 450
+menu = 450
+css = 450
+
+[buildPlans.LocusMonoSquare.weights.Bold]
+shape = 700
+menu = 700
+css = 700
+
+[buildPlans.LocusMonoSquare.widths.Normal]
+shape = 600               # 610 read a little loose; 600 matches JetBrains Mono / Open Mono
+menu = 5
+css = "normal"
+
+[buildPlans.LocusMonoSquare.slopes.Upright]
+angle = 0
+shape = "upright"
+menu = "upright"
+css = "normal"
+
+[buildPlans.LocusMonoSquare.slopes.Italic]
+angle = 9.4
+shape = "italic"
+menu = "italic"
+css = "italic"
+
+[buildPlans.LocusMonoSquare.metricOverride]
+cap = 715
+ascender = 755
+xHeight = 552
+leading = 1320
+periodSize = "default_periodSize * 1.12"
+dotSize = "default_dotSize * 1.08"
+archDepth = "default_archDepth * 0.5"       # flatter arcs: longer straight sides, squarer rounds
+smallArchDepth = "default_smallArchDepth * 0.5"
+# flatter, more open terminals on a c e s (needs tools/patch_iosevka.sh)
+hook = "default_hook * 0.5"
+ahook = "default_ahook * 0.5"
+shook = "default_shook * 0.5"
+
+[buildPlans.LocusMonoSquare.namingOverride.menuNameMap.weight]
+450 = "Book"
+[buildPlans.LocusMonoSquare.namingOverride.menuNameMap.weightShort]
+450 = "Book"
+
+[buildPlans.LocusMonoSquare.namingOverride]
+copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-mono). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono Square is a modified version of Iosevka."
+description = "Monospace for reading code and generated text. Built from Iosevka."
+license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
+licenseURL = "https://openfontlicense.org"
+version = "0.1.0"
+
+[buildPlans.LocusMonoScript]
+family = "Locus Mono Script"
+spacing = "term"
+serifs = "sans"
+webfontFormats = ["WOFF2"]
+
+[buildPlans.LocusMonoScript.variants]
+inherits = "buildPlans.LocusMono"
+
+[buildPlans.LocusMonoScript.variants.design]
+e = "rounded"
+f = "serifless"
+j = "serifless"
+t = "bent-hook"
+g = "single-storey-serifless"
+y = "curly-serifless"
+l = "tailed-serifed"
+
+[buildPlans.LocusMonoScript.weights.Regular]
+shape = 400
+menu = 400
+css = 400
+
+[buildPlans.LocusMonoScript.weights.Book]
+shape = 450
+menu = 450
+css = 450
+
+[buildPlans.LocusMonoScript.widths.Normal]
+shape = 610
+menu = 5
+css = "normal"
+
+[buildPlans.LocusMonoScript.slopes.Upright]
+angle = 0
+shape = "upright"
+menu = "upright"
+css = "normal"
+
+[buildPlans.LocusMonoScript.slopes.Italic]
+angle = 9.4
+shape = "italic"
+menu = "italic"
+css = "italic"
+
+[buildPlans.LocusMonoScript.metricOverride]
+# compact, typewriter-like vertical proportions: x/cap 0.78, short descenders
+# (Iosevka derives the descender as xHeight - ascender: 540 - 740 = -200)
+cap = 690
+ascender = 740
+xHeight = 540
+leading = 1340
+periodSize = "default_periodSize * 1.1"
+dotSize = "default_dotSize * 1.06"
+
+[buildPlans.LocusMonoScript.namingOverride.menuNameMap.weight]
+450 = "Book"
+[buildPlans.LocusMonoScript.namingOverride.menuNameMap.weightShort]
+450 = "Book"
+
+[buildPlans.LocusMonoScript.namingOverride]
+copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-mono). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono Script is a modified version of Iosevka."
+license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
+licenseURL = "https://openfontlicense.org"
+version = "0.1.0"
