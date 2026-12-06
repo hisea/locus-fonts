@@ -26,7 +26,7 @@ Each family has Regular, Book and Bold, each with an italic.
 
 ## Install
 
-Download a zip from [Releases](https://github.com/hisea/locus-mono/releases),
+Download a zip from [Releases](https://github.com/hisea/locus-fonts/releases),
 open the `.ttf` files and install them. Then set the font family:
 
 ```

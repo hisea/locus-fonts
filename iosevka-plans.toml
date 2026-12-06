@@ -72,7 +72,7 @@ smallArchDepth = "default_smallArchDepth * 0.93"
 450 = "Book"
 
 [buildPlans.LocusMono.namingOverride]
-copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-mono). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono is a modified version of Iosevka."
+copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-fonts). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono is a modified version of Iosevka."
 description = "Monospace for reading code and generated text. Built from Iosevka."
 license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 licenseURL = "https://openfontlicense.org"
@@ -152,7 +152,7 @@ shook = "default_shook * 0.5"
 450 = "Book"
 
 [buildPlans.LocusMonoSquare.namingOverride]
-copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-mono). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono Square is a modified version of Iosevka."
+copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-fonts). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono Square is a modified version of Iosevka."
 description = "Monospace for reading code and generated text. Built from Iosevka."
 license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 licenseURL = "https://openfontlicense.org"
@@ -219,7 +219,7 @@ dotSize = "default_dotSize * 1.06"
 450 = "Book"
 
 [buildPlans.LocusMonoScript.namingOverride]
-copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-mono). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono Script is a modified version of Iosevka."
+copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-fonts). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono Script is a modified version of Iosevka."
 license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 licenseURL = "https://openfontlicense.org"
 version = "0.1.0"

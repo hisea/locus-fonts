@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 
 README = """{name} {version}
-https://github.com/hisea/locus-mono
+https://github.com/hisea/locus-fonts
 
 Install: open the .ttf files and click Install (macOS Font Book, Windows),
 or copy them to ~/.local/share/fonts (Linux). In a terminal or editor set the
