@@ -104,7 +104,7 @@ def portrait():
     w, h, m = 1080, 1350, 64
     size = (w - 2 * m) / (5 * 0.6) * 0.86          # "Locus" fills most of the width
     body = f"""
-<div class="top"><b>LOCUS MONO</b><span>TYPE SPECIMEN</span><span>v0.1.1</span></div>
+<div class="top"><b>LOCUS MONO</b><span>TYPE SPECIMEN</span><span>v0.1.2</span></div>
 <div style="margin-top:44px">{name_line("Locus", size, 6)}</div>
 <div style="margin-top:-4px">{name_line("Mono", size, 6)}</div>
 <p class="lede" style="margin-top:34px">为读代码、读 agent 输出设计的等宽字体。<br>中文合入<em>霞鹜文楷等宽</em>，一个汉字正好两格。</p>
@@ -135,7 +135,7 @@ def landscape():
   </div>
 </div>
 <div style="margin-top:auto">{FACTS}</div>
-<div class="foot" style="margin-top:22px"><span class="url">hisea.me/locus-mono</span><span class="m">v0.1.1</span></div>
+<div class="foot" style="margin-top:22px"><span class="url">hisea.me/locus-mono</span><span class="m">v0.1.2</span></div>
 """
     return w, h, m, body
 
