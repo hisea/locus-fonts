@@ -76,7 +76,7 @@ copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-fonts). Copyri
 description = "Monospace for reading code and generated text. Built from Iosevka."
 license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 licenseURL = "https://openfontlicense.org"
-version = "0.1.0"
+version = "0.1.1"
 
 # Locus Mono Square: the same design with squarer rounds (flatter arcs).
 [buildPlans.LocusMonoSquare]
@@ -99,6 +99,7 @@ asterisk = "hex-mid"
 g = "single-storey-flat-hook-serifless"   # keep single-storey; no double-storey g
 y = "straight-turn-serifless"
 capital-q = "horizontal-tailed"
+a = "single-storey-serifless"         # single-storey a with an ear, Square only
 
 [buildPlans.LocusMonoSquare.weights.Regular]
 shape = 400
@@ -139,12 +140,12 @@ xHeight = 552
 leading = 1320
 periodSize = "default_periodSize * 1.12"
 dotSize = "default_dotSize * 1.08"
-archDepth = "default_archDepth * 0.5"       # flatter arcs: longer straight sides, squarer rounds
-smallArchDepth = "default_smallArchDepth * 0.5"
+archDepth = "default_archDepth * 0.65"       # flatter arcs: longer straight sides, squarer rounds (0.5 was too square)
+smallArchDepth = "default_smallArchDepth * 0.65"
 # flatter, more open terminals on a c e s (needs tools/patch_iosevka.sh)
-hook = "default_hook * 0.5"
-ahook = "default_ahook * 0.5"
-shook = "default_shook * 0.5"
+hook = "default_hook * 0.65"
+ahook = "default_ahook * 0.65"
+shook = "default_shook * 0.65"
 
 [buildPlans.LocusMonoSquare.namingOverride.menuNameMap.weight]
 450 = "Book"
@@ -156,7 +157,7 @@ copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-fonts). Copyri
 description = "Monospace for reading code and generated text. Built from Iosevka."
 license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 licenseURL = "https://openfontlicense.org"
-version = "0.1.0"
+version = "0.1.1"
 
 [buildPlans.LocusMonoScript]
 family = "Locus Mono Script"
@@ -222,4 +223,4 @@ dotSize = "default_dotSize * 1.06"
 copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-fonts). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono Script is a modified version of Iosevka."
 license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 licenseURL = "https://openfontlicense.org"
-version = "0.1.0"
+version = "0.1.1"

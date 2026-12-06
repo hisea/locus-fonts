@@ -40,7 +40,8 @@ brew install --cask hisea/tap/font-locus-mono-cn-nf
 Every package has a cask: `font-locus-mono`, `-cn`, `-nf`, `-cn-nf`, and the
 same four for Square (`font-locus-mono-square-cn-nf` and so on).
 
-Or download a zip from [Releases](https://github.com/hisea/locus-fonts/releases),
+Or download from [Releases](https://github.com/hisea/locus-fonts/releases): `LocusMono-All-<version>.zip`
+has every package, one folder each; or take one package,
 open the `.ttf` files and install them. Then set the font family:
 
 ```

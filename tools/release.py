@@ -7,6 +7,7 @@ Writes release/<version>/ with one zip per member and a SHA256SUMS file:
   LocusMonoNF-<v>.zip        Locus Mono NF (Nerd Font icons), TTF
   LocusMonoCNNF-<v>.zip      Locus Mono CN NF, TTF
   LocusMonoSquare{,CN,NF,CNNF}-<v>.zip   the same four for Locus Mono Square
+  LocusMono-All-<v>.zip      all eight TTF packages above, one folder each
 Every zip carries the licenses its fonts need. The version comes from the fonts.
 """
 import hashlib
@@ -89,6 +90,21 @@ for fam, d in (("Locus Mono Square", "square"),):
             [ofl, nf_lic], nf_note)
     package(rel / f"{ps}CNNF-{v}.zip", fam + " CN NF", sorted((OUT / "nf").glob(f"{ps}CNNF-*.ttf")),
             [ofl, wk, nf_lic], cn_note + nf_note)
+
+# everything in one download: the eight TTF zips, each as its own folder
+members = [z for z in sorted(rel.glob(f"LocusMono*-{v}.zip")) if "-All-" not in z.name]
+all_zip = rel / f"LocusMono-All-{v}.zip"
+with zipfile.ZipFile(all_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as out:
+    for m in members:
+        with zipfile.ZipFile(m) as src:
+            for info in src.infolist():
+                out.writestr(f"{all_zip.stem}/{info.filename}", src.read(info))
+    out.writestr(f"{all_zip.stem}/README.txt", README.format(
+        name="Locus Mono (all packages)", version=v,
+        extra="One folder per package. Most people need only one: LocusMonoCNNF has\n"
+              "Chinese and Nerd Font icons; LocusMonoSquareCNNF is the same in Square.\n"
+              "Installing several is fine: each has its own family name.\n\n"))
+print(all_zip.name, f"{all_zip.stat().st_size / 1e6:.1f} MB")
 
 sums = "".join(f"{hashlib.sha256(z.read_bytes()).hexdigest()}  {z.name}\n" for z in sorted(rel.glob("*.zip")))
 (rel / "SHA256SUMS").write_text(sums)
