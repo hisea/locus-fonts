@@ -1,10 +1,11 @@
-"""Social posters: python tools/poster.py -> assets/poster-{portrait,landscape}.png
+"""Social posters: python tools/poster.py [en] -> assets/poster-{portrait,landscape}[-en].png
 
 portrait  1080x1350 (4:5): WeChat Moments and X
 landscape 1600x900 (16:9): X
 Laid out in HTML with the built fonts (out/), rendered by headless Chrome at 2x.
 """
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -92,22 +93,34 @@ TERM = """<span class="a">⏺</span> Bash(python make_cn.py cn)
 <span class="a">✻</span> 合并霞鹜文楷等宽：一个汉字，两个字格
   <span class="a">●</span> done  <span class="m">○</span> pending  <span class="a">✓</span> 0O 1lI |! {} []"""
 
+LANG = "en" if "en" in sys.argv[1:] else "zh"
+TEXT = {
+    "zh": dict(
+        facts=("圆弧饱满", "更方，开口更平", "一字两格", "免费开源"),
+        lede_p="为读代码、读 agent 输出设计的等宽字体。<br>中文合入<em>霞鹜文楷等宽</em>，一个汉字正好两格。",
+        lede_l="为读代码、读 agent 输出设计的等宽字体。中文合入<em>霞鹜文楷等宽</em>，一个汉字正好两格。"),
+    "en": dict(
+        facts=("Round arches", "Squarer, flatter", "Two cells each", "Free and open"),
+        lede_p="Monospace for reading code and agent output.<br>Hanzi from <em>LXGW WenKai Mono</em>, two cells.",
+        lede_l="Monospace for reading code and agent output. Chinese from <em>LXGW WenKai Mono</em>, one hanzi in exactly two cells."),
+}[LANG]
+
 FACTS = """<div class="facts">
-  <p><b>Locus</b>圆弧饱满</p>
-  <p class="sq"><b>Square</b>更方，开口更平</p>
-  <p><b>汉字</b>一字两格</p>
-  <p><b>OFL</b>免费开源</p>
-</div>"""
+  <p><b>Locus</b>{0}</p>
+  <p class="sq"><b>Square</b>{1}</p>
+  <p><b>汉字</b>{2}</p>
+  <p><b>OFL</b>{3}</p>
+</div>""".format(*TEXT["facts"])
 
 
 def portrait():
     w, h, m = 1080, 1350, 64
     size = (w - 2 * m) / (5 * 0.6) * 0.86          # "Locus" fills most of the width
     body = f"""
-<div class="top"><b>LOCUS MONO</b><span>TYPE SPECIMEN</span><span>v0.1.2</span></div>
+<div class="top"><b>LOCUS MONO</b><span>TYPE SPECIMEN</span><span>v0.1.3</span></div>
 <div style="margin-top:44px">{name_line("Locus", size, 6)}</div>
 <div style="margin-top:-4px">{name_line("Mono", size, 6)}</div>
-<p class="lede" style="margin-top:34px">为读代码、读 agent 输出设计的等宽字体。<br>中文合入<em>霞鹜文楷等宽</em>，一个汉字正好两格。</p>
+<p class="lede" style="margin-top:34px">{TEXT["lede_p"]}</p>
 <pre class="term" style="margin-top:34px">{TERM}</pre>
 <div style="margin-top:auto">{FACTS}</div>
 <div class="foot" style="margin-top:26px"><span class="url">hisea.me/locus-mono</span><span class="m">SIL OFL 1.1</span></div>
@@ -126,7 +139,7 @@ def landscape():
     <div style="margin-top:-4px">{name_line("Mono", size, 6)}</div>
   </div>
   <div style="padding-top: 18px">
-    <p class="lede" style="font-size:30px">为读代码、读 agent 输出设计的等宽字体。中文合入<em>霞鹜文楷等宽</em>，一个汉字正好两格。</p>
+    <p class="lede" style="font-size:30px">{TEXT["lede_l"]}</p>
     <pre class="term" style="margin-top:28px; font-size:17px; padding: 20px 22px">{TERM}</pre>
     <dl class="metrics">
       <div><dt>ASCENDER</dt><dd>{M["asc"]}</dd></div><div><dt>CAP HEIGHT</dt><dd>{M["cap"]}</dd></div>
@@ -135,7 +148,7 @@ def landscape():
   </div>
 </div>
 <div style="margin-top:auto">{FACTS}</div>
-<div class="foot" style="margin-top:22px"><span class="url">hisea.me/locus-mono</span><span class="m">v0.1.2</span></div>
+<div class="foot" style="margin-top:22px"><span class="url">hisea.me/locus-mono</span><span class="m">v0.1.3</span></div>
 """
     return w, h, m, body
 
@@ -146,7 +159,7 @@ def render(name, spec):
             f":root{{--w:{w}px;--h:{h}px;--m:{m}px}}</style><body>{body}</body>")
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as t:
         t.write(html)
-    dst = ROOT / "assets" / f"poster-{name}.png"
+    dst = ROOT / "assets" / f"poster-{name}{'-en' if LANG == 'en' else ''}.png"
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                     "--allow-file-access-from-files", "--force-device-scale-factor=2",
                     f"--window-size={w},{h}", "--virtual-time-budget=5000",

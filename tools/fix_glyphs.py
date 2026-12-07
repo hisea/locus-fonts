@@ -44,10 +44,22 @@ def fix_corner(font):
     return True
 
 
+def clear_overlap_flags(font):
+    """fontTools expands repeated flags and copies OVERLAP_SIMPLE (0x40) onto every
+    point; OTS (browsers) rejects that. Keep it on the first point only."""
+    glyf = font["glyf"]
+    for name in glyf.keys():
+        g = glyf[name]
+        if getattr(g, "numberOfContours", 0) > 0:
+            for i in range(1, len(g.flags)):
+                g.flags[i] &= ~0x40
+
+
 def main():
     for path in sys.argv[1:]:
         font = TTFont(path)
         if fix_corner(font):
+            clear_overlap_flags(font)
             font.save(path)
             print(path, "⎿ redrawn")
 
