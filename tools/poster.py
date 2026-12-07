@@ -117,7 +117,7 @@ def portrait():
     w, h, m = 1080, 1350, 64
     size = (w - 2 * m) / (5 * 0.6) * 0.86          # "Locus" fills most of the width
     body = f"""
-<div class="top"><b>LOCUS MONO</b><span>TYPE SPECIMEN</span><span>v0.1.3</span></div>
+<div class="top"><b>LOCUS MONO</b><span>TYPE SPECIMEN</span><span>v0.1.4</span></div>
 <div style="margin-top:44px">{name_line("Locus", size, 6)}</div>
 <div style="margin-top:-4px">{name_line("Mono", size, 6)}</div>
 <p class="lede" style="margin-top:34px">{TEXT["lede_p"]}</p>
@@ -148,7 +148,7 @@ def landscape():
   </div>
 </div>
 <div style="margin-top:auto">{FACTS}</div>
-<div class="foot" style="margin-top:22px"><span class="url">hisea.me/locus-mono</span><span class="m">v0.1.3</span></div>
+<div class="foot" style="margin-top:22px"><span class="url">hisea.me/locus-mono</span><span class="m">v0.1.4</span></div>
 """
     return w, h, m, body
 
