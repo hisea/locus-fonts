@@ -23,10 +23,10 @@ asterisk = "hex-mid"
 g = "single-storey-flat-hook-serifless"   # keep single-storey; no double-storey g
 y = "straight-turn-serifless"
 capital-q = "horizontal-tailed"
-a = "single-storey-tailed"            # single-storey a with a curled tail: the tail keeps it apart from o
+a = "single-storey-serifed"           # single-storey a with a short straight tail: keeps it apart from o
 
 [buildPlans.LocusMono.variants.italic]
-a = "single-storey-tailed"            # same a in italics
+a = "single-storey-serifed"           # same a in italics
 
 [buildPlans.LocusMono.weights.Regular]
 shape = 400
@@ -80,7 +80,7 @@ copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-fonts). Copyri
 description = "Monospace for reading code and generated text. Built from Iosevka."
 license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 licenseURL = "https://openfontlicense.org"
-version = "0.1.5"
+version = "0.1.6"
 
 # Locus Mono Square: the same design with squarer rounds (flatter arcs).
 [buildPlans.LocusMonoSquare]
@@ -164,7 +164,7 @@ copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-fonts). Copyri
 description = "Monospace for reading code and generated text. Built from Iosevka."
 license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 licenseURL = "https://openfontlicense.org"
-version = "0.1.5"
+version = "0.1.6"
 
 [buildPlans.LocusMonoScript]
 family = "Locus Mono Script"
@@ -230,4 +230,4 @@ dotSize = "default_dotSize * 1.06"
 copyright = "Copyright 2026 hisea (https://github.com/hisea/locus-fonts). Copyright 2015-2026, Renzhi Li (aka. Belleve Invis). Locus Mono Script is a modified version of Iosevka."
 license = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 licenseURL = "https://openfontlicense.org"
-version = "0.1.5"
+version = "0.1.6"
