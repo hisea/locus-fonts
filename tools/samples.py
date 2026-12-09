@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 COLS = 62                                   # cells that fit the panel at 24px
 
 FACES = "\n".join(

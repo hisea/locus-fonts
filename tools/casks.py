@@ -49,7 +49,7 @@ end
 
 def main():
     tap = Path(sys.argv[1]).resolve()
-    version = sys.argv[2] if len(sys.argv) > 2 else "0.1.4"
+    version = sys.argv[2] if len(sys.argv) > 2 else "0.1.5"
     sums = {}
     for line in (ROOT / "release" / version / "SHA256SUMS").read_text().splitlines():
         sha, f = line.split()
